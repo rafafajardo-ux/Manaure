@@ -222,7 +222,9 @@ footer img{width:96px;height:auto;opacity:.9}
 
 <nav>
   <div class="env">
+    <a href="#conceptos">Los conceptos</a>
     <a href="#hallazgo">El hallazgo</a>
+    <a href="#prueba">El mecanismo en marcha</a>
     <a href="#evidencia">La evidencia</a>
     <a href="#declinacion">La declinación</a>
     <a href="#cuantificacion">La cuantificación</a>
@@ -231,14 +233,45 @@ footer img{width:96px;height:auto;opacity:.9}
     <a href="#alertas">Alertas</a>
     <a href="#puertas">Puertas de decisión</a>
     <a href="#ruta">Hoja de ruta</a>
-    <a href="#fuentes">Reproducibilidad</a>
+    <a href="#fuentes">Fuentes y reproducibilidad</a>
   </div>
 </nav>
+
+
+<!-- ==================================================== CONCEPTOS ======= -->
+<section id="conceptos">
+  <div class="env">
+    <div class="rotulo">01 · Los conceptos</div>
+    <h2>Tres cuentas distintas que suelen confundirse</h2>
+    <p class="entrada">Cuando se habla de «lo que le toca al municipio por el gas» se mezclan tres
+      cosas con origen, naturaleza y reglas diferentes. Distinguirlas es la base de toda la
+      estrategia, y de ello depende que reclamar una no ponga en riesgo las otras.</p>
+
+    <table id="t-cuentas"></table>
+
+    <div class="caja oscura" style="margin-top:24px">
+      <h3>Por qué no son excluyentes</h3>
+      <p style="margin-bottom:0">La pregunta que siempre surge es si reclamar el impuesto de
+        transporte obliga a renunciar a las regalías. La respuesta es no, y no es una opinión: en
+        sus propias resoluciones de liquidación de 2026 el Ministerio afirma que los volúmenes de
+        producción y los transportados «constituyen variables técnicas independientes» y que «no
+        existe correspondencia necesaria entre unos y otros para efectos de la liquidación del
+        impuesto de transporte». Además, si la condición de no productor excluyera las regalías, el
+        umbral de los 7.500 barriles sería inoperante: ningún municipio con explotación podría
+        invocarlo nunca.</p>
+    </div>
+
+    <h3 style="margin-top:34px;font-size:19px;color:var(--petroleo)">Los términos que usa este informe</h3>
+    <p class="entrada" style="margin-top:8px">Cada tarjeta explica un concepto que después se usa
+      en los cálculos. Quien ya conozca la materia puede seguir de largo.</p>
+    <div class="fichas" id="glosario"></div>
+  </div>
+</section>
 
 <!-- ===================================================== EL HALLAZGO ===== -->
 <section id="hallazgo">
   <div class="env">
-    <div class="rotulo">01 · El hallazgo</div>
+    <div class="rotulo">02 · El hallazgo</div>
     <h2>La clasificación depende de qué producción se compute</h2>
     <p class="entrada">Manaure figura como municipio productor sobre la base de una producción
       que en su mayor parte no se explota en su jurisdicción. El análisis corre los tres universos
@@ -274,10 +307,44 @@ footer img{width:96px;height:auto;opacity:.9}
   </div>
 </section>
 
+
+<!-- ====================================================== LA PRUEBA ====== -->
+<section id="prueba">
+  <div class="env">
+    <div class="rotulo">03 · El mecanismo en marcha</div>
+    <h2>Ya está pagando, y Manaure no está en la lista</h2>
+    <p class="entrada">Esto no es una construcción teórica. El impuesto de transporte se liquida y
+      se gira cada trimestre, por acto administrativo publicado. Mediante la Resolución 01591 del
+      23 de agosto de 2026, la Dirección de Hidrocarburos ordenó liquidar el impuesto del sistema
+      de TGI correspondiente al segundo trimestre de 2026 y lo repartió entre los municipios no
+      productores atravesados por el ducto.</p>
+
+    <figure>
+      <div id="g-guajira"></div>
+      <figcaption id="cap-guajira"></figcaption>
+    </figure>
+
+    <div class="caja" style="margin-top:22px;border-left:4px solid var(--terracota)">
+      <h3>Lo que esta distribución demuestra</h3>
+      <ul class="lista" style="margin-bottom:0">
+        <li><strong>El mecanismo es real y de cuantía relevante.</strong> No se discute un derecho
+          simbólico: son giros trimestrales de decenas de millones de pesos.</li>
+        <li><strong>Los vecinos ya lo reciben.</strong> Varios de esos municipios no tienen
+          explotación alguna; cobran precisamente por eso.</li>
+        <li><strong>La única razón de la ausencia de Manaure</strong> es su clasificación como
+          productor, que es exactamente lo que el expediente controvierte.</li>
+        <li><strong>Y el modelo de esta página es conservador:</strong> la liquidación reparte el
+          impuesto causado por todo el volumen del sistema, mientras que la cuantificación de los
+          bloques siguientes se restringe al gas de Chuchupa y a la lectura tarifaria más baja.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ==================================================== LA EVIDENCIA ===== -->
 <section id="evidencia">
   <div class="env">
-    <div class="rotulo">02 · La evidencia estadística</div>
+    <div class="rotulo">04 · La evidencia estadística</div>
     <h2>Tres pruebas de naturaleza distinta, un solo resultado</h2>
     <p class="entrada">La pregunta no es si el promedio de la serie completa está por debajo del
       umbral, sino si el nivel sostenido desde la fecha de corte lo está con un margen que resista
@@ -295,7 +362,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- =================================================== LA DECLINACIÓN ==== -->
 <section id="declinacion">
   <div class="env">
-    <div class="rotulo">03 · La declinación</div>
+    <div class="rotulo">05 · La declinación</div>
     <h2>La distancia frente al umbral se amplía con el tiempo</h2>
     <p class="entrada" id="txt-declinacion"></p>
     <figure>
@@ -313,7 +380,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ================================================ LA CUANTIFICACIÓN ==== -->
 <section id="cuantificacion">
   <div class="env">
-    <div class="rotulo">04 · La cuantificación</div>
+    <div class="rotulo">06 · La cuantificación</div>
     <h2>Un solo parámetro queda abierto</h2>
     <p class="entrada">El impuesto causado en cada sistema es el volumen transportado,
       multiplicado por la tarifa regulada del trayecto y por la tarifa del impuesto. La
@@ -333,7 +400,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ================================================= EL VALOR PRESENTE === -->
 <section id="vpn">
   <div class="env">
-    <div class="rotulo">05 · El valor presente</div>
+    <div class="rotulo">07 · El valor presente</div>
     <h2>Mueva los supuestos y el modelo se vuelve a correr</h2>
     <p class="entrada">Esta no es una tabla precalculada. Cada control recalcula el flujo mes a
       mes sobre la curva de declinación proyectada y capitaliza el retroactivo, con la misma
@@ -390,7 +457,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ===================================================== LA ROBUSTEZ ===== -->
 <section id="sensibilidad">
   <div class="env">
-    <div class="rotulo">06 · La robustez</div>
+    <div class="rotulo">08 · La robustez</div>
     <h2>El resultado no cambia de signo</h2>
     <p class="entrada">El escenario objetivo domina al statu quo en todo el rango examinado de
       tasa de descuento, kilometraje, horizonte de agotamiento y nivel del incentivo. La tabla se
@@ -422,7 +489,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ======================================================== ALERTAS ====== -->
 <section id="alertas">
   <div class="env">
-    <div class="rotulo">07 · Alertas</div>
+    <div class="rotulo">09 · Alertas</div>
     <h2>Ordenadas por efecto, no por probabilidad</h2>
     <p class="entrada">Cada alerta indica la señal que permite detectarla a tiempo y la acción que
       la neutraliza.</p>
@@ -433,7 +500,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ================================================ PUERTAS DE DECISIÓN == -->
 <section id="puertas">
   <div class="env">
-    <div class="rotulo">08 · Puertas de decisión</div>
+    <div class="rotulo">10 · Puertas de decisión</div>
     <h2>Seis puntos en los que alguien tiene que decidir</h2>
     <p class="entrada">Una puerta de decisión es un punto en el que el expediente no avanza sin
       que alguien decida, y en el que la decisión cambia lo que se hace después. Se enuncian con
@@ -446,7 +513,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- ====================================================== HOJA DE RUTA === -->
 <section id="ruta">
   <div class="env">
-    <div class="rotulo">09 · Hoja de ruta</div>
+    <div class="rotulo">11 · Hoja de ruta</div>
     <h2>Cuatro frentes en paralelo</h2>
     <p class="entrada">El frente de los campos entrantes no espera al principal: su ventana se
       cierra cuando se expida la resolución de distribución.</p>
@@ -457,7 +524,7 @@ footer img{width:96px;height:auto;opacity:.9}
 <!-- =================================================== REPRODUCIBILIDAD == -->
 <section id="fuentes">
   <div class="env">
-    <div class="rotulo">10 · Reproducibilidad</div>
+    <div class="rotulo">12 · Fuentes y reproducibilidad</div>
     <h2>Todo se puede recalcular</h2>
     <p class="entrada">Un análisis que se puede recalcular es más difícil de controvertir que uno
       que solo se puede leer. El expediente se entrega con todo lo necesario para que un tercero
@@ -478,6 +545,10 @@ footer img{width:96px;height:auto;opacity:.9}
         </ul>
       </div>
     </div>
+    <h3 style="margin-top:38px;font-size:19px;color:var(--petroleo)">Referencias</h3>
+    <p class="entrada" style="margin-top:8px">Normas APA (7.ª edición), con la adaptación usual
+      para fuentes normativas colombianas.</p>
+    <div id="referencias"></div>
   </div>
 </section>
 

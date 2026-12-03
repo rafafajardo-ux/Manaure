@@ -441,6 +441,112 @@ function sincroniza() {
 $("#c-km").value = REF.km; $("#c-w").value = REF.w * 100;
 sincroniza();
 
+
+/* ===================================================== CONCEPTOS ======== */
+$("#t-cuentas").innerHTML =
+  "<thead><tr><th>Cuenta</th><th>Qué es jurídicamente</th><th>Qué la activa</th>" +
+  "<th>Manaure</th></tr></thead><tbody>" +
+  [["Regalías",
+    "Una <strong>contraprestación</strong> por explotar un recurso natural no renovable que es del Estado. No es un impuesto: es el precio por extraer algo que pertenece a todos.",
+    "Que haya explotación atribuible al territorio", "La percibe"],
+   ["Incentivo a la producción",
+    "Una <strong>asignación</strong> del Sistema General de Regalías, financiada con parte de los rendimientos financieros del sistema, que premia a los municipios donde hay producción.",
+    "Tener la condición de municipio productor", "Lo percibe"],
+   ["Impuesto de transporte",
+    "Un <strong>tributo</strong> que grava el transporte de hidrocarburos por ducto y que la Nación cedió a las entidades territoriales. Compensa el desgaste de que un ducto cruce el territorio.",
+    "Ser municipio <strong>no</strong> productor y que un ducto cruce la jurisdicción",
+    "<strong style='color:var(--terracota)'>No lo percibe</strong>"]]
+  .map(r => "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" +
+       r[2] + "</td><td>" + r[3] + "</td></tr>").join("") + "</tbody>";
+
+$("#glosario").append(...[
+  ["Umbral de 7.500 BPDe",
+   "La frontera legal entre municipio productor y no productor. Se considera productor aquel en que se exploten más de 7.500 barriles promedio mensual diario. El tributo se reserva a quien soporta el paso del ducto sin tener la compensación de la explotación."],
+  ["Barril equivalente",
+   "El umbral está en barriles, pero Manaure produce gas. La ley fija la equivalencia: 5.700 pies cúbicos de gas equivalen a un barril, que es aproximadamente la misma energía. De ahí sale la unidad BPDe que se usa en toda esta página."],
+  ["Tarifa regulada y BEO",
+   "El precio del servicio de transporte no lo fija el transportador sino el regulador, y se publica en el Boletín Electrónico de Operación de cada empresa. Al ser pública y regulada, no es un supuesto del consultor: es un dato verificable."],
+  ["Valor presente neto",
+   "Un peso hoy vale más que un peso dentro de diez años. Para comparar sumas que llegan en momentos distintos se traen todas a una misma fecha; el resultado de sumarlas es el valor presente neto."],
+  ["Tasa social de descuento",
+   "La tasa a la que una entidad pública hace esa conversión. No es la rentabilidad de una empresa, sino el costo de oportunidad que la sociedad atribuye a esos recursos. En Colombia la fija el DNP: 9% efectivo anual en términos reales."],
+  ["Pesos constantes",
+   "Comparar pesos de 2012 con pesos de 2026 sin corregir la inflación produce conclusiones falsas. Todas las cifras están en pesos de diciembre de 2025, que es la base en que se expresan las tarifas reguladas de transporte."],
+].map(([k, t]) => el("div", "ficha",
+  "<div class='k'>" + k + "</div><p style='margin-top:4px'>" + t + "</p>")));
+
+/* ===================================================== LA PRUEBA ======== */
+const GUAJIRA = [["Hatonuevo", 94552989], ["Fonseca", 88920257], ["Riohacha", 87251600],
+  ["San Juan del Cesar", 61752115], ["Barrancas", 60160213], ["Villanueva", 49906994],
+  ["El Molino", 49544298], ["Albania", 29586513], ["Urumita", 28470784],
+  ["La Jagua del Pilar", 27802066], ["Distracción", 25820967], ["Manaure", 0]];
+const G_TOT = GUAJIRA.reduce((a, r) => a + r[1], 0);
+
+(function () {
+  const cont = $("#g-guajira");
+  cont.innerHTML = "";
+  const W = 980, fila = 30, H = GUAJIRA.length * fila + 26;
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 " + W + " " + H);
+  cont.appendChild(s);
+  const mL = 168, mR = 120;
+  const max = Math.max.apply(null, GUAJIRA.map(r => r[1]));
+  GUAJIRA.forEach((r, i) => {
+    const y = 14 + i * fila, cero = r[1] === 0;
+    const w = cero ? 0 : (W - mL - mR) * r[1] / max;
+    nodo(s, "text", { x: mL - 12, y: y + 14, "text-anchor": "end",
+      fill: cero ? CSSVAR("--terracota") : CSSVAR("--tinta"),
+      "font-size": 13, "font-weight": cero ? 700 : 400 }, r[0]);
+    nodo(s, "rect", { x: mL, y: y + 3, width: Math.max(w, cero ? 3 : 0),
+      height: fila - 12, rx: 2,
+      fill: cero ? CSSVAR("--terracota") : CSSVAR("--petroleo"),
+      opacity: cero ? 1 : 0.92 });
+    nodo(s, "text", { x: mL + Math.max(w, 3) + 10, y: y + 14,
+      fill: cero ? CSSVAR("--terracota") : CSSVAR("--tinta-2"),
+      "font-size": 12.5, "font-weight": cero ? 700 : 400 },
+      cero ? "$0 — excluido" : pes(r[1]));
+  });
+})();
+$("#cap-guajira").textContent = "Distribución del impuesto de transporte del sistema de TGI " +
+  "entre los municipios de La Guajira, segundo trimestre de 2026: " + pes(G_TOT) +
+  " en un solo trimestre. Fuente: Ministerio de Minas y Energía, Dirección de Hidrocarburos, " +
+  "Resolución 01591 del 23 de agosto de 2026, anexo de liquidación. Corresponde únicamente al " +
+  "sistema de TGI; Promigas liquida por acto separado.";
+
+/* ==================================================== REFERENCIAS ======= */
+const REFS = [
+  ["Normativa", [
+    "Congreso de la República de Colombia. (1931). <em>Ley 37 de 1931</em>, por la cual se dictan algunas disposiciones sobre hidrocarburos.",
+    "Congreso de la República de Colombia. (1994). <em>Ley 141 de 1994</em>, por la cual se crean el Fondo Nacional de Regalías y la Comisión Nacional de Regalías. Diario Oficial No. 41.414.",
+    "Congreso de la República de Colombia. (2002). <em>Ley 756 de 2002</em>. Diario Oficial No. 44.878.",
+    "Congreso de la República de Colombia. (2012). <em>Ley 1530 de 2012</em>. Diario Oficial No. 48.433.",
+    "Congreso de la República de Colombia. (2020). <em>Ley 2056 de 2020</em>. Diario Oficial No. 51.453.",
+    "Presidencia de la República de Colombia. (1953). <em>Decreto Ley 1056 de 1953</em>, Código de Petróleos. Diario Oficial No. 28.215.",
+    "Presidencia de la República de Colombia. (1995). <em>Decreto 1747 de 1995</em>.",
+    "Presidencia de la República de Colombia. (2006). <em>Decreto 1572 de 2006</em>.",
+  ]],
+  ["Actos administrativos", [
+    "Departamento Nacional de Planeación. (2022). <em>Resolución 1092 de 2022</em>, por la cual se adopta la Tasa Social de Descuento. Diario Oficial No. 52.011.",
+    "Ministerio de Minas y Energía. (2013). <em>Resolución 72537 de 2013</em>, criterios generales para el recaudo y pago del impuesto de transporte por oleoductos y gasoductos.",
+    "Ministerio de Minas y Energía, Dirección de Hidrocarburos. (2026). <em>Resolución 01591 del 23 de agosto de 2026</em>, liquidación del impuesto de transporte por ductos — TGI S.A. E.S.P., segundo trimestre de 2026.",
+    "Ministerio de Minas y Energía. (2006). <em>Resoluciones 124129 y 124130 de 2006</em>, participación de entidades territoriales en los campos Chuchupa y Ballena.",
+  ]],
+  ["Jurisprudencia", [
+    "Corte Constitucional de Colombia. (1996). <em>Sentencia C-036 de 1996</em>.",
+    "Corte Constitucional de Colombia. (2000). <em>Sentencia C-127 de 2000</em>.",
+  ]],
+  ["Obras de referencia", [
+    "Blank, L. T., y Tarquin, A. J. (2006). <em>Ingeniería económica</em> (6.ª ed.). McGraw-Hill Interamericana.",
+    "Mokate, K. M. (2004). <em>Evaluación financiera de proyectos de inversión</em> (2.ª ed.). Universidad de los Andes; Alfaomega.",
+    "Departamento Nacional de Planeación. (2018). <em>Actualización de la tasa de rendimiento del capital en Colombia bajo la metodología de Harberger</em> (Archivos de Economía, Documento 487).",
+  ]],
+];
+$("#referencias").append(...REFS.map(([t, items]) => el("div", null,
+  "<h4 style='font-family:var(--display);font-size:13px;letter-spacing:.09em;" +
+  "text-transform:uppercase;color:var(--terracota);margin:18px 0 8px'>" + t + "</h4>" +
+  items.map(r => "<p style='font-size:14px;color:var(--tinta-2);margin:0 0 8px;" +
+    "padding-left:22px;text-indent:-22px'>" + r + "</p>").join(""))));
+
 /* ======================================================== ALERTAS ======= */
 const ALERTAS = [
   ["A-1", "Alta", "Crítico", "Que la administración conteste invocando el universo A y dé por cerrado el asunto",
