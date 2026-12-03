@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manaure · Valor presente neto del impuesto de transporte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta de marca SASIR. El artefacto se lee como un informe, pero cada
+   cifra del bloque de cuantificación se recalcula con el panel de control. */
+:root{
+  --petroleo:#14445A; --petroleo-hondo:#0E2F3E; --acero:#5D7C8C;
+  --terracota:#D1894E; --arena:#E8B98A; --destacado:#14445A;
+  --papel:#FFFFFF; --papel-2:#EFF3F6; --papel-3:#E3EAEF;
+  --tinta:#13303D; --tinta-2:#4C6775; --borde:#D8E1E7;
+  --ok:#2E7D5B; --alerta:#C2663A; --critico:#A63D2E;
+  --display:"Archivo",'Arial Narrow',Arial,sans-serif;
+  --cuerpo:"Source Sans 3",Calibri,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --papel:#0B2330; --papel-2:#13333F; --papel-3:#1B4150;
+    --tinta:#E8F0F4; --tinta-2:#A7BDC8; --borde:#27566A;
+    --petroleo:#9FC4D4; --acero:#8FA8B5; --petroleo-hondo:#061A24;
+  --destacado:#1C5168;
+    --destacado:#1C5168;
+    --ok:#6BC79D; --alerta:#E5A472; --critico:#E88C78;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#0B2330; --papel-2:#13333F; --papel-3:#1B4150;
+  --tinta:#E8F0F4; --tinta-2:#A7BDC8; --borde:#27566A;
+  --petroleo:#9FC4D4; --acero:#8FA8B5; --petroleo-hondo:#061A24;
+  --destacado:#1C5168;
+  --ok:#6BC79D; --alerta:#E5A472; --critico:#E88C78;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font-family:var(--cuerpo);font-size:16.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.16;margin:0;text-wrap:balance}
+p{margin:0 0 14px}
+.env{max-width:1200px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ------------------------------------------------------------- portada --- */
+.hero{background:var(--petroleo-hondo);color:#fff;padding:40px 0 46px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+  border-radius:50%;background:radial-gradient(circle,rgba(209,137,78,.20),transparent 68%)}
+.hero .env{position:relative;z-index:1}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:34px}
+.marca img{width:116px;height:auto}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--terracota)}
+.hero h1{font-size:clamp(29px,4.3vw,50px);font-weight:800;color:#fff;max-width:20ch;margin-top:12px}
+.hero .bajada{color:#B6CBD6;max-width:68ch;margin-top:16px;font-size:16.5px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin-top:34px}
+.cifra{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;padding:16px 18px}
+.cifra b{display:block;font-family:var(--display);font-size:27px;font-weight:700;
+  color:var(--arena);letter-spacing:-.01em}
+.cifra span{display:block;font-size:12.6px;color:#A7BDC8;margin-top:5px;line-height:1.42}
+
+/* ----------------------------------------------------------- navegación --- */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--papel) 92%,transparent);
+  backdrop-filter:blur(9px);border-bottom:1px solid var(--borde)}
+nav .env{display:flex;gap:4px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+nav .env::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13.4px;font-weight:600;color:var(--tinta-2);text-decoration:none;
+  padding:6px 11px;border-radius:7px;white-space:nowrap}
+nav a:hover{background:var(--papel-2);color:var(--petroleo)}
+
+/* ------------------------------------------------------------ secciones --- */
+section{padding:52px 0;border-bottom:1px solid var(--borde)}
+.rotulo{font-family:var(--display);font-size:11.6px;font-weight:700;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--terracota);margin-bottom:10px}
+section h2{font-size:clamp(23px,2.9vw,33px);font-weight:700;color:var(--petroleo);max-width:24ch}
+.entrada{max-width:76ch;margin-top:14px;color:var(--tinta-2)}
+.dos{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:start;margin-top:28px}
+@media(max-width:900px){.dos{grid-template-columns:1fr}}
+
+.caja{background:var(--papel-2);border:1px solid var(--borde);border-radius:13px;padding:20px 22px}
+.caja h3{font-size:16.5px;font-weight:700;color:var(--petroleo);margin-bottom:10px}
+.caja.oscura{background:var(--petroleo-hondo);border-color:var(--petroleo-hondo);color:#fff}
+.caja.oscura h3{color:var(--arena)}
+.caja.oscura p,.caja.oscura li{color:#BBD0DA}
+
+ul.lista{margin:0;padding-left:19px}
+ul.lista li{margin-bottom:8px}
+ul.lista li::marker{color:var(--terracota)}
+
+table{width:100%;border-collapse:collapse;font-size:14.6px;margin-top:6px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-family:var(--display);font-size:12.4px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.055em;color:var(--tinta-2);background:var(--papel-2)}
+td.d,th.d{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--papel-2)}
+.pie-tabla{font-size:13.2px;color:var(--tinta-2);margin-top:9px}
+
+figure{margin:22px 0 0}
+figure svg{width:100%;height:auto;display:block;overflow:visible}
+figcaption{font-size:13.2px;color:var(--tinta-2);margin-top:9px}
+
+/* -------------------------------------------------------------- control --- */
+.panel{position:sticky;top:60px;z-index:30;background:var(--papel);
+  border:1px solid var(--borde);border-radius:13px;padding:17px 19px;
+  box-shadow:0 10px 26px -20px rgba(10,40,55,.55)}
+.panel h3{font-size:13px;font-family:var(--display);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--tinta-2);margin-bottom:14px}
+.ctrl{margin-bottom:15px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:13.6px;font-weight:600;margin-bottom:5px}
+.ctrl label b{font-family:var(--display);font-size:16px;color:var(--terracota);
+  font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--terracota);height:22px}
+.segm{display:flex;gap:5px;flex-wrap:wrap}
+.segm button{flex:1 1 auto;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  padding:6px 9px;border-radius:7px;border:1px solid var(--borde);
+  background:var(--papel);color:var(--tinta-2)}
+.segm button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .segm button[aria-pressed=true]{color:#06212E}
+}
+:root[data-theme=dark] .segm button[aria-pressed=true]{color:#06212E}
+.reiniciar{width:100%;margin-top:4px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  padding:8px;border-radius:7px;border:1px dashed var(--borde);background:transparent;
+  color:var(--tinta-2)}
+.reiniciar:hover{border-color:var(--terracota);color:var(--terracota)}
+.aviso{font-size:12.4px;color:var(--tinta-2);margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--borde);line-height:1.46}
+
+/* --------------------------------------------------------------- matriz --- */
+.matriz{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:20px}
+@media(max-width:700px){.matriz{grid-template-columns:1fr}}
+.cuad{border-radius:13px;padding:18px 20px;border:1px solid var(--borde);background:var(--papel-2)}
+.cuad.obj{background:var(--destacado);border-color:var(--destacado);color:#fff}
+.cuad .t{font-size:13.4px;font-weight:700;margin-bottom:7px}
+.cuad .v{font-family:var(--display);font-size:clamp(25px,3.2vw,33px);font-weight:800;
+  letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--petroleo)}
+.cuad.obj .v{color:var(--arena)}
+.cuad .d{font-size:12.8px;color:var(--tinta-2);margin-top:7px}
+.cuad.obj .d{color:#B6CBD6}
+.cuad .desglose{font-size:12.4px;color:var(--tinta-2);margin-top:9px;
+  padding-top:9px;border-top:1px solid var(--borde);font-variant-numeric:tabular-nums}
+.cuad.obj .desglose{color:#9FBCC9;border-top-color:rgba(255,255,255,.18)}
+
+/* --------------------------------------------------------------- fichas --- */
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;margin-top:22px}
+.ficha{border:1px solid var(--borde);border-radius:12px;padding:16px 18px;background:var(--papel-2)}
+.ficha .k{font-family:var(--display);font-size:11.6px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--terracota);margin-bottom:7px}
+.ficha .v{font-family:var(--display);font-size:25px;font-weight:700;color:var(--petroleo);
+  font-variant-numeric:tabular-nums}
+.ficha p{font-size:13.4px;color:var(--tinta-2);margin:7px 0 0}
+
+/* --------------------------------------------------------------- alertas --- */
+.alerta{border:1px solid var(--borde);border-left:4px solid var(--alerta);border-radius:11px;
+  padding:15px 18px;margin-bottom:11px;background:var(--papel-2)}
+.alerta.crit{border-left-color:var(--critico)}
+.alerta .cab{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:7px}
+.alerta .cod{font-family:var(--display);font-weight:800;font-size:15px;color:var(--petroleo)}
+.tag{font-size:11.4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;background:var(--papel-3);color:var(--tinta-2)}
+.tag.crit{background:color-mix(in srgb,var(--critico) 17%,transparent);color:var(--critico)}
+.tag.alto{background:color-mix(in srgb,var(--alerta) 19%,transparent);color:var(--alerta)}
+.alerta .t{font-weight:700;margin-bottom:5px}
+.alerta .n{font-size:14.2px;color:var(--tinta-2)}
+
+/* --------------------------------------------------------------- puertas --- */
+.puertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px;margin-top:22px}
+.puerta{border:1px solid var(--borde);border-radius:12px;padding:16px 18px;background:var(--papel-2)}
+.puerta .cod{font-family:var(--display);font-weight:800;font-size:12.6px;color:var(--terracota);
+  letter-spacing:.09em}
+.puerta .q{font-weight:700;margin:5px 0 8px}
+.puerta .c{font-size:13.8px;color:var(--tinta-2)}
+.puerta .m{font-size:12.4px;color:var(--terracota);font-weight:600;margin-top:9px}
+
+/* ----------------------------------------------------------------- ruta --- */
+.ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:13px;margin-top:22px}
+.frente{border:1px solid var(--borde);border-radius:12px;padding:17px 19px;background:var(--papel-2)}
+.frente.ya{background:var(--petroleo-hondo);border-color:var(--petroleo-hondo);color:#fff}
+.frente .n{font-family:var(--display);font-size:24px;font-weight:800;color:var(--terracota)}
+.frente h4{font-size:15.4px;margin:3px 0 2px;color:var(--petroleo)}
+.frente.ya h4{color:#fff}
+.frente .f{font-size:12.4px;color:var(--tinta-2);margin-bottom:10px}
+.frente.ya .f{color:#9FBCC9}
+.frente ul{margin:0;padding-left:17px;font-size:13.8px}
+.frente li{margin-bottom:6px}
+.frente.ya li{color:#BBD0DA}
+.frente li::marker{color:var(--terracota)}
+
+footer{background:var(--petroleo-hondo);color:#A7BDC8;padding:38px 0 44px;font-size:13.8px}
+footer .env{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+footer img{width:96px;height:auto;opacity:.9}
+@media(max-width:700px){footer .env{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="env">
+    <div class="marca">
+      <img src="logo-blanco.png" alt="SASIR Consultoría y Desarrollo">
+      <span class="eyebrow">Fase 2 · Producto P8</span>
+    </div>
+    <span class="eyebrow">Municipio de Manaure, La Guajira</span>
+    <h1>Lo que vale precisar un umbral</h1>
+    <p class="bajada">Verificación del umbral de municipio no productor y cuantificación del
+      impuesto de transporte por gasoductos que causa el gas del campo Chuchupa al cruzar la
+      jurisdicción de Manaure. Todas las cifras se recalculan en esta página con el mismo modelo
+      que corre el análisis en R.</p>
+    <div class="cifras" id="cifras-hero"></div>
+  </div>
+</header>
+
+<nav>
+  <div class="env">
+    <a href="#hallazgo">El hallazgo</a>
+    <a href="#evidencia">La evidencia</a>
+    <a href="#declinacion">La declinación</a>
+    <a href="#cuantificacion">La cuantificación</a>
+    <a href="#vpn">El valor presente</a>
+    <a href="#sensibilidad">La robustez</a>
+    <a href="#alertas">Alertas</a>
+    <a href="#puertas">Puertas de decisión</a>
+    <a href="#ruta">Hoja de ruta</a>
+    <a href="#fuentes">Reproducibilidad</a>
+  </div>
+</nav>
+
+<!-- ===================================================== EL HALLAZGO ===== -->
+<section id="hallazgo">
+  <div class="env">
+    <div class="rotulo">01 · El hallazgo</div>
+    <h2>La clasificación depende de qué producción se compute</h2>
+    <p class="entrada">Manaure figura como municipio productor sobre la base de una producción
+      que en su mayor parte no se explota en su jurisdicción. El análisis corre los tres universos
+      de cómputo posibles y no elige entre ellos: expone cuál es el resultado bajo cada uno,
+      porque la elección es una cuestión jurídica y no estadística.</p>
+
+    <figure>
+      <div id="g-umbral"></div>
+      <figcaption id="cap-umbral"></figcaption>
+    </figure>
+    <div class="segm" id="segm-universo" style="max-width:620px;margin-top:14px"></div>
+
+    <div class="dos">
+      <div>
+        <table id="t-universos"></table>
+        <p class="pie-tabla">El universo A es el que aplica hoy el Ministerio. El B computa
+          únicamente el campo Ballena, el único que se explota en territorio de Manaure. El C
+          aplica a cada campo la cuota de participación de las Resoluciones 124129 y 124130 de 2006.</p>
+      </div>
+      <div class="caja oscura">
+        <h3>La fecha de corte</h3>
+        <p id="txt-corte"></p>
+        <p style="margin-bottom:0"><strong style="color:#fff">Y lo que también dice la serie:</strong>
+          <span id="txt-honesto"></span></p>
+      </div>
+    </div>
+
+    <figure>
+      <div id="g-anual"></div>
+      <figcaption>Promedio anual del universo B frente al umbral legal. En terracota, los años en
+        que el promedio anual lo supera: todos anteriores a la fecha de corte.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================================================== LA EVIDENCIA ===== -->
+<section id="evidencia">
+  <div class="env">
+    <div class="rotulo">02 · La evidencia estadística</div>
+    <h2>Tres pruebas de naturaleza distinta, un solo resultado</h2>
+    <p class="entrada">La pregunta no es si el promedio de la serie completa está por debajo del
+      umbral, sino si el nivel sostenido desde la fecha de corte lo está con un margen que resista
+      una objeción. Se aplican tres pruebas de supuestos distintos, de modo que ninguna conclusión
+      dependa de uno solo.</p>
+    <div class="fichas" id="fichas-pruebas"></div>
+
+    <div class="caja" style="margin-top:24px">
+      <h3>El hallazgo no descansa en ningún parámetro estimado</h3>
+      <p id="txt-sin-modelo" style="margin-bottom:0"></p>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================== LA DECLINACIÓN ==== -->
+<section id="declinacion">
+  <div class="env">
+    <div class="rotulo">03 · La declinación</div>
+    <h2>La distancia frente al umbral se amplía con el tiempo</h2>
+    <p class="entrada" id="txt-declinacion"></p>
+    <figure>
+      <div id="g-decl"></div>
+      <figcaption>Gas comercializado por día, 2017 a 2026, en escala logarítmica, con el ajuste
+        exponencial de la declinación.</figcaption>
+    </figure>
+    <div class="caja" style="margin-top:22px">
+      <h3>Lo que el ajuste sí permite y lo que no</h3>
+      <p id="txt-diagnostico" style="margin-bottom:0"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ LA CUANTIFICACIÓN ==== -->
+<section id="cuantificacion">
+  <div class="env">
+    <div class="rotulo">04 · La cuantificación</div>
+    <h2>Un solo parámetro queda abierto</h2>
+    <p class="entrada">El impuesto causado en cada sistema es el volumen transportado,
+      multiplicado por la tarifa regulada del trayecto y por la tarifa del impuesto. La
+      participación de Manaure es, en cada sistema, ese impuesto multiplicado por la razón entre
+      el kilometraje en su jurisdicción y el kilometraje total del ducto. Todo está publicado
+      salvo el kilometraje, que el Ministerio debe certificar.</p>
+
+    <figure>
+      <div id="g-impuesto"></div>
+      <figcaption id="cap-impuesto"></figcaption>
+    </figure>
+
+    <div class="fichas" id="fichas-impuesto"></div>
+  </div>
+</section>
+
+<!-- ================================================= EL VALOR PRESENTE === -->
+<section id="vpn">
+  <div class="env">
+    <div class="rotulo">05 · El valor presente</div>
+    <h2>Mueva los supuestos y el modelo se vuelve a correr</h2>
+    <p class="entrada">Esta no es una tabla precalculada. Cada control recalcula el flujo mes a
+      mes sobre la curva de declinación proyectada y capitaliza el retroactivo, con la misma
+      función que ejecuta el análisis en R.</p>
+
+    <div class="dos">
+      <div>
+        <div class="matriz" id="matriz"></div>
+        <p class="pie-tabla">Valor presente a noviembre de 2026, en pesos constantes de diciembre
+          de 2025. La matriz es incremental: no incorpora las asignaciones directas del municipio,
+          que son la cuenta de mayor cuantía y que la tesis jurídica preserva.</p>
+
+        <div class="fichas" id="fichas-vpn"></div>
+
+        <figure>
+          <div id="g-equilibrio"></div>
+          <figcaption id="cap-equilibrio"></figcaption>
+        </figure>
+      </div>
+
+      <aside class="panel" id="panel">
+        <h3>Supuestos del modelo</h3>
+        <div class="ctrl">
+          <label for="c-km">Kilometraje certificado <b id="v-km"></b></label>
+          <input type="range" id="c-km" min="1" max="60" step="1" value="20">
+        </div>
+        <div class="ctrl">
+          <label>Tarifa del impuesto <b id="v-tau"></b></label>
+          <div class="segm" id="segm-tau"></div>
+        </div>
+        <div class="ctrl">
+          <label>Tasa social de descuento <b id="v-tsd"></b></label>
+          <div class="segm" id="segm-tsd"></div>
+        </div>
+        <div class="ctrl">
+          <label>Horizonte de agotamiento <b id="v-hz"></b></label>
+          <div class="segm" id="segm-hz"></div>
+        </div>
+        <div class="ctrl">
+          <label>Nivel del incentivo <b id="v-ip"></b></label>
+          <div class="segm" id="segm-ip"></div>
+        </div>
+        <div class="ctrl" style="margin-bottom:10px">
+          <label for="c-w">Volumen hacia TGI <b id="v-w"></b></label>
+          <input type="range" id="c-w" min="25" max="65" step="5" value="45">
+        </div>
+        <button class="reiniciar" id="btn-reset">Volver al escenario de referencia</button>
+        <p class="aviso" id="aviso-panel"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== LA ROBUSTEZ ===== -->
+<section id="sensibilidad">
+  <div class="env">
+    <div class="rotulo">06 · La robustez</div>
+    <h2>El resultado no cambia de signo</h2>
+    <p class="entrada">El escenario objetivo domina al statu quo en todo el rango examinado de
+      tasa de descuento, kilometraje, horizonte de agotamiento y nivel del incentivo. La tabla se
+      recalcula con los demás supuestos que haya fijado en el panel anterior.</p>
+    <table id="t-sens"></table>
+    <p class="pie-tabla">Miles de millones de pesos constantes de diciembre de 2025. En sombreado,
+      la celda correspondiente a los supuestos activos.</p>
+
+    <div class="caja oscura" style="margin-top:26px">
+      <h3>Qué mueve el resultado y qué no</h3>
+      <ul class="lista" style="margin-bottom:0">
+        <li><strong style="color:#fff">La tarifa del impuesto es el parámetro dominante:</strong>
+          pasar del 2% al 6% triplica la componente del impuesto de transporte.</li>
+        <li><strong style="color:#fff">El nivel del incentivo es el segundo:</strong> las dos
+          asignaciones conocidas difieren en un factor cercano a cinco.</li>
+        <li><strong style="color:#fff">El kilometraje es lineal y predecible:</strong> no introduce
+          incertidumbre de forma, solo de escala.</li>
+        <li><strong style="color:#fff">El reparto entre transportadores mueve menos de un 25%,</strong>
+          porque la capacidad publicada del tramo Ballena–Barrancabermeja acota por arriba la
+          participación de TGI.</li>
+        <li><strong style="color:#fff">La tasa de descuento casi no lo mueve,</strong> porque el
+          retroactivo se capitaliza y compensa el descuento de la componente prospectiva. Es un
+          rasgo poco intuitivo del modelo y conviene anticiparlo en la mesa técnica.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== ALERTAS ====== -->
+<section id="alertas">
+  <div class="env">
+    <div class="rotulo">07 · Alertas</div>
+    <h2>Ordenadas por efecto, no por probabilidad</h2>
+    <p class="entrada">Cada alerta indica la señal que permite detectarla a tiempo y la acción que
+      la neutraliza.</p>
+    <div id="lista-alertas" style="margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- ================================================ PUERTAS DE DECISIÓN == -->
+<section id="puertas">
+  <div class="env">
+    <div class="rotulo">08 · Puertas de decisión</div>
+    <h2>Seis puntos en los que alguien tiene que decidir</h2>
+    <p class="entrada">Una puerta de decisión es un punto en el que el expediente no avanza sin
+      que alguien decida, y en el que la decisión cambia lo que se hace después. Se enuncian con
+      el criterio objetivo que las resuelve, para que la decisión no dependa del juicio del
+      momento ni de quién esté en la mesa.</p>
+    <div class="puertas" id="lista-puertas"></div>
+  </div>
+</section>
+
+<!-- ====================================================== HOJA DE RUTA === -->
+<section id="ruta">
+  <div class="env">
+    <div class="rotulo">09 · Hoja de ruta</div>
+    <h2>Cuatro frentes en paralelo</h2>
+    <p class="entrada">El frente de los campos entrantes no espera al principal: su ventana se
+      cierra cuando se expida la resolución de distribución.</p>
+    <div class="ruta" id="lista-ruta"></div>
+  </div>
+</section>
+
+<!-- =================================================== REPRODUCIBILIDAD == -->
+<section id="fuentes">
+  <div class="env">
+    <div class="rotulo">10 · Reproducibilidad</div>
+    <h2>Todo se puede recalcular</h2>
+    <p class="entrada">Un análisis que se puede recalcular es más difícil de controvertir que uno
+      que solo se puede leer. El expediente se entrega con todo lo necesario para que un tercero
+      reproduzca cada cifra sin acceso a nada más.</p>
+    <div class="dos">
+      <div><table id="t-fuentes"></table></div>
+      <div class="caja">
+        <h3>Los cuatro niveles de certeza</h3>
+        <ul class="lista" style="margin-bottom:0">
+          <li><strong>Hecho verificable.</strong> Dato publicado por una autoridad: el volumen
+            fiscalizado del anexo de la ANH.</li>
+          <li><strong>Parámetro público.</strong> Valor publicado por un tercero regulado: las
+            tarifas de los boletines de operación.</li>
+          <li><strong>Parámetro normativo.</strong> Valor fijado por una norma vigente: la
+            equivalencia de 5.700 pies cúbicos por barril.</li>
+          <li><strong>Parámetro a certificar.</strong> Existe, pero el municipio no lo posee: el
+            kilometraje en su jurisdicción.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="env">
+    <div>
+      <strong style="color:#fff">SASIR Consultoría y Desarrollo SAS</strong> · NIT 900.896.577-7<br>
+      Producto P8 de la Fase 2 · Beneficiario final: Municipio de Manaure, La Guajira<br>
+      <span id="pie-fecha"></span>
+    </div>
+    <img src="logo-blanco.png" alt="SASIR">
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
