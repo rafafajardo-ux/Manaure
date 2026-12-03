@@ -240,6 +240,16 @@ barras($("#g-anual"), {
   linea: UMBRAL, lineaTxt: "Umbral legal", etiq: v => nf(v),
 });
 
+
+$("#t-validacion").innerHTML =
+  "<thead><tr><th>Período</th><th class='d'>Volumen del anexo</th>" +
+  "<th class='d'>Campo Chuchupa según la ANH</th></tr></thead><tbody>" +
+  [["Abril de 2025", "63,05 Mpcd", "63,04 Mpcd"],
+   ["Julio de 2025", "59,87 Mpcd", "59,871 Mpcd"],
+   ["Promedio de 2025", "61,15 Mpcd", "60,9 Mpcd"]]
+  .map(r => "<tr><td>" + r[0] + "</td><td class='d'>" + r[1] + "</td><td class='d'>" +
+       r[2] + "</td></tr>").join("") + "</tbody>";
+
 /* ===================================================== LA EVIDENCIA ===== */
 $("#fichas-pruebas").append(...[
   ["Prueba t de una cola", nf(R.tt_sigmas, 1) + " σ",
